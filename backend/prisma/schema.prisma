@@ -1,0 +1,29 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Scenario {
+  id          String   @id @default(cuid())
+  name        String
+  monthlyInvoices Int
+  apStaff     Int
+  hoursPerInvoice Float
+  hourlyWage  Float
+  errorRate   Float
+  errorCost   Float
+  timeHorizon Int
+  implementationCost Float?
+  
+  monthlySavings     Float
+  cumulativeSavings  Float
+  paybackPeriod      Float
+  roi                Float
+  
+  createdAt DateTime @default(now())
+}
